@@ -606,12 +606,12 @@ function createParticles() {
       position: absolute;
       width: ${size}px;
       height: ${size}px;
-      background: rgba(99,120,255,${0.2 + Math.random() * 0.5});
+      background: rgba(10, 102, 194, ${0.3 + Math.random() * 0.5});
       border-radius: 50%;
       left: ${x}%;
       top: ${y}%;
       animation: floatParticle ${dur}s ${del}s ease-in-out infinite alternate;
-      box-shadow: 0 0 ${size * 4}px rgba(99,120,255,0.4);
+      box-shadow: 0 0 ${size * 4}px rgba(10, 102, 194, 0.45);
     `;
     canvas.appendChild(p);
   }

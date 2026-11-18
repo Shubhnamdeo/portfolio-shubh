@@ -4,10 +4,10 @@
 
 /* ---------- CSS Custom Properties ---------- */
 :root {
-  --bg-primary: #080c14;
-  --bg-secondary: #0d1120;
-  --bg-card: #111827;
-  --bg-card-hover: #161f33;
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-card: #161b22;
+  --bg-card-hover: #1f242c;
   --border: rgba(99, 120, 255, 0.15);
   --border-hover: rgba(99, 120, 255, 0.4);
 
@@ -48,21 +48,24 @@ body {
   overflow-x: hidden;
 }
 
-/* ---------- Animated Background Canvas ---------- */
+/* ---------- Animated Live Background Canvas (GitHub Classic Black #0d1117 & LinkedIn Blue #0a66c2) ---------- */
 .bg-canvas {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(99,120,255,0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(167,139,250,0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 50% 50%, rgba(56,189,248,0.04) 0%, transparent 70%);
-  animation: bgShift 20s ease-in-out infinite alternate;
+  background-color: #0d1117;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 15% 20%, rgba(10, 102, 194, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 85% 80%, rgba(10, 102, 194, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 65% at 50% 45%, rgba(16, 22, 34, 0.85) 0%, transparent 75%);
+  background-size: 140% 140%;
+  animation: liveMeshShift 16s ease-in-out infinite alternate;
 }
 
-@keyframes bgShift {
-  0%   { background-position: 20% 20%, 80% 80%, 50% 50%; }
-  100% { background-position: 30% 30%, 70% 60%, 40% 60%; }
+@keyframes liveMeshShift {
+  0%   { background-position: 0% 0%, 100% 100%, 50% 50%; }
+  50%  { background-position: 40% 25%, 60% 75%, 25% 65%; }
+  100% { background-position: 80% 60%, 20% 30%, 75% 35%; }
 }
 
 /* Grid Pattern */
@@ -71,9 +74,9 @@ body {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(99,120,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99,120,255,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(rgba(10, 102, 194, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 102, 194, 0.05) 1px, transparent 1px);
+  background-size: 54px 54px;
 }
 
 .noise-overlay {
@@ -446,69 +449,6 @@ body {
   box-shadow: 0 6px 26px rgba(10, 102, 194, 0.6);
   transform: translateY(-2px);
 }
-
-/* AI Button: Shiny Glowing Glass matching website background */
-.btn-ai-glow {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, rgba(13, 17, 32, 0.85) 0%, rgba(22, 31, 51, 0.9) 100%);
-  color: #ffffff !important;
-  border: 1px solid rgba(167, 139, 250, 0.65) !important;
-  border-style: solid !important;
-  opacity: 1 !important;
-  box-shadow: 0 0 16px rgba(99, 120, 255, 0.35), 0 0 32px rgba(167, 139, 250, 0.2), inset 0 0 14px rgba(99, 120, 255, 0.15);
-  animation: aiGlowPulse 3s ease-in-out infinite;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.btn-ai-glow::before {
-  content: '';
-  position: absolute;
-  top: -60%;
-  left: -70%;
-  width: 45%;
-  height: 220%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    rgba(56, 189, 248, 0.5),
-    transparent
-  );
-  transform: rotate(25deg);
-  animation: aiShineSweep 3.5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.btn-ai-glow:hover {
-  background: linear-gradient(135deg, rgba(22, 31, 51, 0.95) 0%, rgba(30, 41, 68, 0.95) 100%);
-  border-color: rgba(56, 189, 248, 0.95) !important;
-  box-shadow: 0 0 26px rgba(99, 120, 255, 0.7), 0 0 52px rgba(56, 189, 248, 0.45), inset 0 0 18px rgba(167, 139, 250, 0.35);
-  transform: translateY(-2px) scale(1.02);
-}
-
-.btn-ai-glow .ai-spark {
-  color: #38bdf8;
-  filter: drop-shadow(0 0 6px #38bdf8);
-}
-
-@keyframes aiGlowPulse {
-  0%, 100% {
-    box-shadow: 0 0 14px rgba(99, 120, 255, 0.3), 0 0 28px rgba(167, 139, 250, 0.2), inset 0 0 12px rgba(99, 120, 255, 0.15);
-    border-color: rgba(167, 139, 250, 0.55);
-  }
-  50% {
-    box-shadow: 0 0 22px rgba(99, 120, 255, 0.55), 0 0 42px rgba(56, 189, 248, 0.35), inset 0 0 16px rgba(99, 120, 255, 0.25);
-    border-color: rgba(56, 189, 248, 0.85);
-  }
-}
-
-@keyframes aiShineSweep {
-  0% { left: -75%; }
-  30%, 100% { left: 155%; }
-}
-
 
 .ai-spark { font-size: 1rem; animation: sparkSpin 3s linear infinite; }
 
