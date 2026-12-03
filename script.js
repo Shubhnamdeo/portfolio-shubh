@@ -480,7 +480,9 @@ function hideTyping() {
   chatTyping.classList.remove('show');
 }
 
-function sendMessage(text) {
+const AI_WORKER_URL = 'https://shubh-portfolio-ai.shubhnamdeo15.workers.dev/';
+
+async function sendMessage(text) {
   const msg = (text || chatInput.value).trim();
   if (!msg) return;
 
@@ -489,13 +491,27 @@ function sendMessage(text) {
 
   showTyping();
 
-  // Simulate thinking delay (300–900ms)
-  const delay = 300 + Math.random() * 600;
-  setTimeout(() => {
-    hideTyping();
-    const response = getAIResponse(msg);
-    addMessage(response, 'ai');
-  }, delay);
+  try {
+    const res = await fetch(AI_WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.reply) {
+        hideTyping();
+        addMessage(data.reply, 'ai');
+        return;
+      }
+    }
+  } catch (err) {
+    // Fall back to local response if Worker is unreachable
+  }
+
+  hideTyping();
+  const response = getAIResponse(msg);
+  addMessage(response, 'ai');
 }
 
 chatSend.addEventListener('click', () => sendMessage());
