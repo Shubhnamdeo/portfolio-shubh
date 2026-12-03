@@ -7,9 +7,8 @@ const SHUBH_KNOWLEDGE = {
   name: "Shubh Namdeo",
   pronouns: "He/Him",
   title: "Software Engineer | Full-Stack & Backend Development | Python, Node.js, Java",
-  location: "Andheri East, Mumbai, Maharashtra, India",
+  location: "Mumbai Metropolitan Area, India",
   email: "shubhnamdeo15@gmail.com",
-  phone: "+91 7000312723",
   workPreference: "Open to On-site, Hybrid, and Remote roles across India",
   status: "Actively seeking full-time Graduate Engineer & Software Developer roles",
   github: "https://github.com/Shubhnamdeo",
@@ -188,12 +187,12 @@ function getAIResponse(question) {
   // ── 2. Help / Menu / Capabilities (STRICT check so normal questions with "ask" don't trigger this!)
   if (/^(help|help me|what can you do|what can i ask|commands|menu|options|how to use|features)$/i.test(q) ||
       (/^(what can (you|i) (do|ask)|what questions can i ask)/i.test(q) && q.split(' ').length <= 6)) {
-    return `Here are some great topics you can ask me about:\n\n💻 **Technical Skills:** "What programming languages does he know?" or "Does he know Python and Node.js?"\n🚀 **Projects:** "Tell me about Topper's Matrix Classes" or "Show me his projects"\n💼 **Experience:** "Tell me about his SmartBridge internship"\n🤖 **AI & GenAI:** "Tell me about his AI experience"\n🎓 **Education:** "Where did he study?" or "What is his CGPA?"\n🏆 **Certifications:** "Show me his Google Cloud and AWS badges"\n📍 **Location & Hiring:** "Where is he based?" or "Is he available for hire?"\n📬 **Contact:** "What is his email or phone number?"\n📄 **Resume:** "Can I see his resume?"`;
+    return `Here are some great topics you can ask me about:\n\n💻 **Technical Skills:** "What programming languages does he know?" or "Does he know Python and Node.js?"\n🚀 **Projects:** "Tell me about Topper's Matrix Classes" or "Show me his projects"\n💼 **Experience:** "Tell me about his SmartBridge internship"\n🤖 **AI & GenAI:** "Tell me about his AI experience"\n🎓 **Education:** "Where did he study?" or "What is his CGPA?"\n🏆 **Certifications:** "Show me his Google Cloud and AWS badges"\n📍 **Location & Hiring:** "Where is he based?" or "Is he available for hire?"\n📬 **Contact:** "What is his email or LinkedIn?"\n📄 **Resume:** "Can I see his resume?"`;
   }
 
   // ── 3. Resume / CV / Biodata
   if (/\b(resume|cv|curriculum vitae|biodata|profile pdf)\b/i.test(q)) {
-    return `📄 **Shubh Namdeo's Resume Summary:**\n\n• **Title:** Results-driven Software Engineer (B.Tech CSE, graduating May 2026)\n• **Core Stack:** Python, Java, Node.js, Express.js, MongoDB, AWS, Salesforce, RESTful APIs\n• **Experience:** Full-Stack Developer at Topper's Matrix Classes (5 months ongoing) & Enterprise Developer at SmartBridge (8 months)\n• **Key Projects:** Topper's Matrix Classes (Commercial Platform) & Events Hub\n• **Contact:** ${kb.email} | ${kb.phone}\n• **Location:** ${kb.location}\n\nYou can review all detailed credentials right here on this portfolio or reach out directly to request the latest PDF copy! 📬`;
+    return `📄 **Shubh Namdeo's Resume Summary:**\n\n• **Title:** Results-driven Software Engineer (B.Tech CSE, graduating May 2026)\n• **Core Stack:** Python, Java, Node.js, Express.js, MongoDB, AWS, Salesforce, RESTful APIs\n• **Experience:** Full-Stack Developer at Topper's Matrix Classes (5 months ongoing) & Enterprise Developer at SmartBridge (8 months)\n• **Key Projects:** Topper's Matrix Classes (Commercial Platform) & Events Hub\n• **Contact:** ${kb.email}\n• **Location:** ${kb.location}\n\nYou can review all detailed credentials right here on this portfolio or reach out directly to request the latest PDF copy! 📬`;
   }
 
   // ── 4. AI & GenAI Experience (Checked before general experience so "AI experience" triggers this)
@@ -236,9 +235,9 @@ function getAIResponse(question) {
     return `✅ **Yes! Shubh is actively seeking full-time Graduate Engineer & Software Developer roles!**\n\n🎓 Graduating in **May 2026** and open to immediate start or summer 2026 cohorts.\n\n**Target Roles:**\n• Software Engineer / Backend Engineer\n• Full-Stack Developer (MERN Stack)\n• AI / GenAI Software Engineer\n• Cloud & Salesforce Developer\n\n📍 **Work Preferences:** On-site (Mumbai & across India), Hybrid, or Remote.\n📬 **Connect directly:** ${kb.email} | **LinkedIn:** linkedin.com/in/shubh-namdeo`;
   }
 
-  // ── 8. Contact Details (Email, Phone, LinkedIn, GitHub)
+  // ── 8. Contact Details (Email, LinkedIn, GitHub)
   if (/\b(contact|reach|email|mail|phone|mobile|number|call|whatsapp|message|talk|connect|linkedin|github link)\b/i.test(q)) {
-    return `📬 **Get in touch with Shubh Namdeo:**\n\n📧 **Email:** ${kb.email}\n📞 **Phone:** ${kb.phone}\n📍 **Location:** ${kb.location}\n🔗 **LinkedIn:** linkedin.com/in/shubh-namdeo\n🐙 **GitHub:** github.com/Shubhnamdeo\n\nHe responds promptly to emails and LinkedIn messages! 😊`;
+    return `📬 **Get in touch with Shubh Namdeo:**\n\n📧 **Email:** ${kb.email}\n📍 **Location:** ${kb.location}\n🔗 **LinkedIn:** linkedin.com/in/shubh-namdeo\n🐙 **GitHub:** github.com/Shubhnamdeo\n\nHe responds promptly to emails and LinkedIn messages! 😊`;
   }
 
   // ── 9. Education, College, CGPA & Coursework
@@ -319,7 +318,7 @@ function getAIResponse(question) {
 
   // ── 14. Who is Shubh / About
   if (/\b(who is shubh|about shubh|tell me about (him|yourself)|background|bio|profile|summary)\b/i.test(q)) {
-    return `**Shubh Namdeo** is a Results-driven Software Engineer based in **Andheri East, Mumbai, Maharashtra, India** 🇮🇳\n\n${kb.about}\n\n🔑 **Core Stack:** Python, Java, Node.js, Express.js, MongoDB, AWS, RESTful APIs\n🎯 **Status:** Graduating in May 2026 • Actively seeking Graduate Engineer / Software Developer roles across India.`;
+    return `**Shubh Namdeo** is a Results-driven Software Engineer based in **Mumbai Metropolitan Area, India** 🇮🇳\n\n${kb.about}\n\n🔑 **Core Stack:** Python, Java, Node.js, Express.js, MongoDB, AWS, RESTful APIs\n🎯 **Status:** Graduating in May 2026 • Actively seeking Graduate Engineer / Software Developer roles across India.`;
   }
 
   // ── 15. Smart Keyword Scoring Engine (fallback for non-exact queries)
@@ -361,7 +360,7 @@ function getAIResponse(question) {
       case 'education':
         return `🎓 **Education:** Pursuing B.Tech in Computer Science & Engineering at **Gyan Ganga Institute of Technology & Sciences (RGPV)** (Graduation: May 2026) with a **7.39 CGPA**.`;
       case 'contact':
-        return `📬 Reach Shubh directly via **Email:** ${kb.email} or **Phone:** ${kb.phone}. You can also connect on LinkedIn at **linkedin.com/in/shubh-namdeo**!`;
+        return `📬 Reach Shubh directly via **Email:** ${kb.email}. You can also connect on LinkedIn at **linkedin.com/in/shubh-namdeo**!`;
       case 'certs':
         return `🏆 Shubh holds **19+ certifications** including 3 Google Cloud Skill Badges (AI Agents & Gemini RAG), AWS Cloud Foundations, Salesforce Agentblazer, and Cisco Cybersecurity.`;
     }
