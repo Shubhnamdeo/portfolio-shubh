@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=16" />
 </head>
 <body>
   <!-- Animated Background -->
@@ -849,44 +849,32 @@
     </div>
   </section>
 
-  <!-- ===== BANNER SECTION ===== -->
+  <!-- ===== ENGINEERING MANIFESTO CARD ===== -->
   <section class="banner-section" id="banner">
-    <div class="banner-container">
-      <div class="banner-code-bg" aria-hidden="true">
-        &lt;!DOCTYPE html&gt;<br />
-        &lt;html lang="en"&gt;<br />
-        &lt;head&gt;<br />
-        &nbsp;&nbsp;&lt;meta charset="UTF-8" name="viewport" /&gt;<br />
-        &nbsp;&nbsp;&lt;title&gt;Developer Portfolio&lt;/title&gt;<br />
-        &nbsp;&nbsp;&lt;link rel="stylesheet" href="style.css" /&gt;<br />
-        &lt;/head&gt;<br />
-        &lt;body&gt;
-      </div>
-
-      <div class="banner-text-col">
-        <div class="banner-code-header">
-          <span class="banner-line"></span>
-          <span class="banner-code-tag">&lt;/&gt;</span>
-          <span class="banner-line"></span>
+    <div class="container">
+      <div class="manifesto-card reveal">
+        <div class="manifesto-left">
+          <span class="section-tag">// engineering manifesto</span>
+          <h2 class="manifesto-headline">Code. Create. Elevate.</h2>
+          <p class="manifesto-subline">
+            I don't just write code — I design reliable backend systems, cloud infrastructure, and thoughtful AI experiences.
+          </p>
+          <div class="manifesto-pills">
+            <span class="skill-chip">Full-Stack Architecture</span>
+            <span class="skill-chip">Clean Code</span>
+            <span class="skill-chip">Scalable Systems</span>
+            <span class="skill-chip">15-Day Notice</span>
+          </div>
         </div>
-        <h2 class="banner-headline">CODE. CREATE. ELEVATE.</h2>
-        <p class="banner-subline">I DON'T WRITE CODE, I BUILD SOLUTIONS.</p>
-        
-        <div class="banner-badge-pill">
-          <span class="pill-code">&lt;/&gt;</span>
-          <span class="pill-item">FULL STACK DEVELOPER</span>
-          <span class="pill-dot">|</span>
-          <span class="pill-item">CLEAN CODE</span>
-          <span class="pill-dot">|</span>
-          <span class="pill-item">SCALABLE SOLUTIONS</span>
-          <span class="pill-dot">|</span>
-          <span class="pill-item">IMPACT DRIVEN</span>
-        </div>
-
-        <div class="banner-quote-box">
-          <div class="quote-symbol">“</div>
-          <div class="quote-content">
-            <p class="quote-text">Build with intent.<br />Solve with empathy.</p>
+        <div class="manifesto-right">
+          <blockquote class="manifesto-quote">
+            “Build with intent.<br />Solve with empathy.”
+          </blockquote>
+          <div class="manifesto-actions">
+            <a href="#contact" class="btn-primary">
+              <span>Let's Work Together</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -1035,6 +1023,6 @@
       });
   })();
   </script>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>

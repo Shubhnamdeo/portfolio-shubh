@@ -568,7 +568,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 function setupReveal() {
   const targets = document.querySelectorAll(
-    '.section-header, .banner-container, .info-card, .skill-category, .project-card, .cert-embed-card, .cert-card, .contact-card, .timeline-card, .about-text, .about-cards'
+    '.section-header, .manifesto-card, .banner-container, .info-card, .skill-category, .project-card, .cert-embed-card, .cert-card, .contact-card, .timeline-card, .about-text, .about-cards'
   );
   targets.forEach(el => {
     el.classList.add('reveal');
@@ -714,9 +714,9 @@ function createParticles() {
   });
 
   const orbs = [
-    { rx: 0.2, ry: 0.22, r: 260, rgb: '214, 199, 178', alpha: 0.05, speed: 0.0006, depth: 32 },
-    { rx: 0.82, ry: 0.28, r: 280, rgb: '255, 255, 255', alpha: 0.035, speed: 0.0005, depth: -38 },
-    { rx: 0.55, ry: 0.78, r: 300, rgb: '161, 161, 170', alpha: 0.03, speed: 0.00055, depth: 26 }
+    { rx: 0.2, ry: 0.22, r: 260, rgb: '214, 199, 178', alpha: 0.18, speed: 0.0006, depth: 32 },
+    { rx: 0.82, ry: 0.28, r: 280, rgb: '154, 107, 76', alpha: 0.08, speed: 0.0005, depth: -38 },
+    { rx: 0.55, ry: 0.78, r: 300, rgb: '161, 161, 170', alpha: 0.08, speed: 0.00055, depth: 26 }
   ];
 
   function frame(t) {
