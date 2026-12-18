@@ -465,12 +465,22 @@ chatMsgs.addEventListener('click', (e) => {
   }
 });
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function addMessage(text, role = 'ai') {
   const div = document.createElement('div');
   div.className = `chat-message ${role === 'ai' ? 'ai-message' : 'user-message'}`;
 
-  // Parse basic markdown-like formatting
-  const formattedText = text
+  // Escape HTML first to prevent XSS, then parse basic markdown formatting
+  const safeText = escapeHtml(text);
+  const formattedText = safeText
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.*?)\*/g, '<em>$1</em>')
     .replace(/\n/g, '<br>');
