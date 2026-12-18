@@ -9,8 +9,10 @@ const SHUBH_KNOWLEDGE = {
   title: "Software Engineer | Full-Stack & Backend Development | Python, Node.js, Java",
   location: "Mumbai Metropolitan Area, India",
   email: "shubhnamdeo15@gmail.com",
-  workPreference: "Open to On-site, Hybrid, and Remote roles across India",
-  status: "Actively seeking full-time Graduate Engineer & Software Developer roles",
+  noticePeriod: "15 days",
+  workPreference: "Open to relocating anywhere in India (On-site, Hybrid, and Remote)",
+  status: "Actively seeking Associate Software Engineer, SDE-1, Full-Stack / Backend, AI Engineer, and Technical Support roles",
+  hobbies: ["Volleyball", "Dancing", "Singing"],
   github: "https://github.com/Shubhnamdeo",
   linkedin: "https://www.linkedin.com/in/shubh-namdeo",
 
@@ -40,9 +42,15 @@ const SHUBH_KNOWLEDGE = {
     },
     {
       title: "Interactive Professional Portfolio",
-      url: "https://shubhnamdeo.github.io/portfolio-shubh",
+      url: "https://shubh15.is-a.dev",
       tech: ["Frontend Architecture", "Responsive UI", "Git", "Vanilla JS"],
       description: "Developed and deployed a responsive web portfolio featuring custom AI assistant integration and embedded certificate verification matrix."
+    },
+    {
+      title: "SR Builder — AI LaTeX Resume Builder",
+      url: "https://shubhnamdeo.github.io/sr-builder/",
+      tech: ["React 19", "Node.js", "Express", "CodeMirror 6", "Gemini AI", "LaTeX"],
+      description: "Built a full-stack Overleaf-style LaTeX resume builder with a live split-pane CodeMirror editor, real-time PDF compilation, and Gemini AI-powered resume tailoring."
     }
   ],
 
@@ -246,10 +254,15 @@ function getAIResponse(question) {
     return `🎓 **Education & Academics:**\n\n• **Degree:** ${edu.degree}\n• **Institution:** ${edu.institution}\n• **Timeline:** ${edu.duration} (Graduation: May 2026)\n• **CGPA:** **${edu.cgpa} / 10.0**\n• **Relevant Coursework:** ${edu.skills.join(', ')}`;
   }
 
-  // ── 10. Location & Relocation
-  if (/\b(location|city|mumbai|andheri|jabalpur|relocat|remote|hybrid|onsite|on-site)\b/i.test(q) ||
+  // ── 10. Location, Notice Period & Relocation
+  if (/\b(location|city|mumbai|andheri|jabalpur|relocat|remote|hybrid|onsite|on-site|notice|joining|available|availability|start)\b/i.test(q) ||
       /where.*(live|stay|base|located|from)/i.test(q)) {
-    return `📍 **Location & Mobility:**\n\nShubh is based in **${kb.location}**.\n\nHe is flexible and open to:\n✅ **On-site** — Mumbai and major tech hubs across India\n✅ **Hybrid** — Blended office & remote\n✅ **Remote** — Worldwide engineering roles`;
+    return `📍 **Location, Availability & Roles:**\n\n• **Based in:** ${kb.location}\n• **Notice Period:** **${kb.noticePeriod}**\n• **Relocation:** Open to relocating **anywhere in India** (On-site, Hybrid, or Remote)\n• **Target Roles:** Associate Software Engineer, SDE-1, Backend / Full-Stack Developer, AI Engineer, and Technical Support roles.`;
+  }
+
+  // ── 10b. Hobbies & Interests Outside Code
+  if (/\b(hobby|hobbies|interest|interests|free time|outside|volleyball|dance|dancing|sing|singing|fun|personal)\b/i.test(q)) {
+    return `🏐 **Outside of Coding:**\n\nWhen Shubh steps away from the keyboard, he enjoys **Volleyball**, **Dancing**, and **Singing**!`;
   }
 
   // ── 10. Specific Technical Stack Inquiries
@@ -541,21 +554,21 @@ navLinks.querySelectorAll('.nav-link').forEach(link => {
   link.addEventListener('click', () => navLinks.classList.remove('mobile-open'));
 });
 
-// ─── Scroll reveal animations ─────────────────────────────────────
+// ─── Apple-style "Boom" Zoom & Slide Reveal animations ────────────
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
     if (entry.isIntersecting) {
       setTimeout(() => {
         entry.target.classList.add('visible');
-      }, i * 80);
+      }, i * 65);
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
 function setupReveal() {
   const targets = document.querySelectorAll(
-    '.info-card, .skill-category, .cert-card, .contact-card, .timeline-card, .about-text, .about-cards'
+    '.section-header, .banner-container, .info-card, .skill-category, .project-card, .cert-embed-card, .cert-card, .contact-card, .timeline-card, .about-text, .about-cards'
   );
   targets.forEach(el => {
     el.classList.add('reveal');
@@ -563,24 +576,89 @@ function setupReveal() {
   });
 }
 
-// ─── Active nav link highlight ────────────────────────────────────
+// ─── Apple Sliding Nav Pill + Active Link Highlight ───────────────
 const sections = document.querySelectorAll('section[id]');
 const navLinkEls = document.querySelectorAll('.nav-link');
+let navPillSlider = null;
+let activeNavLink = null;
+
+function moveNavPill(el) {
+  if (!navPillSlider || !el || window.innerWidth <= 768) return;
+  const parentRect = navLinks.getBoundingClientRect();
+  const rect = el.getBoundingClientRect();
+  navPillSlider.style.left = `${rect.left - parentRect.left}px`;
+  navPillSlider.style.width = `${rect.width}px`;
+  navPillSlider.style.opacity = '1';
+}
+
+function initNavPillSlider() {
+  if (!navLinks) return;
+  navPillSlider = document.createElement('div');
+  navPillSlider.className = 'nav-pill-slider';
+  navLinks.prepend(navPillSlider);
+
+  navLinkEls.forEach(link => {
+    link.addEventListener('mouseenter', () => moveNavPill(link));
+  });
+  navLinks.addEventListener('mouseleave', () => {
+    if (activeNavLink) moveNavPill(activeNavLink);
+    else if (navPillSlider) navPillSlider.style.opacity = '0';
+  });
+  window.addEventListener('resize', () => {
+    if (activeNavLink) moveNavPill(activeNavLink);
+  });
+}
 
 const navObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       const id = entry.target.id;
       navLinkEls.forEach(link => {
-        link.style.color = link.getAttribute('href') === `#${id}`
-          ? 'var(--accent-2)'
-          : '';
+        const isMatch = link.getAttribute('href') === `#${id}`;
+        link.style.color = isMatch ? 'var(--accent)' : '';
+        if (isMatch) {
+          activeNavLink = link;
+          moveNavPill(link);
+        }
       });
     }
   });
-}, { threshold: 0.4 });
+}, { threshold: 0.35 });
 
 sections.forEach(sec => navObserver.observe(sec));
+
+// ─── Apple Scroll-Zoom Hero + 3D Interactive Window Tilt ─────────
+function initAppleMotion() {
+  initNavPillSlider();
+
+  const heroContainer = document.querySelector('.hero-container');
+  window.addEventListener('scroll', () => {
+    if (!heroContainer) return;
+    const y = window.scrollY;
+    if (y < 600) {
+      const progress = Math.min(1, y / 600);
+      const scale = 1 - progress * 0.06;
+      const opacity = 1 - progress * 0.45;
+      heroContainer.style.transform = `scale(${scale.toFixed(4)}) translateY(${(progress * -18).toFixed(1)}px)`;
+      heroContainer.style.opacity = opacity.toFixed(3);
+    }
+  }, { passive: true });
+
+  if (window.innerWidth > 768) {
+    const cards = document.querySelectorAll('.project-card, .cert-embed-card, .skill-category, .info-card, .contact-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+}
 
 // ─── Smooth scroll for all anchor links ──────────────────────────
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -604,48 +682,67 @@ function positionBadges() {
   }
 }
 
-// ─── Dynamic animated background particles ───────────────────────
+// ─── Apple-style Soft Parallax Ambient Orbs Canvas ────────────────
 function createParticles() {
-  const canvas = document.getElementById('bgCanvas');
-  const count = window.innerWidth < 768 ? 15 : 30;
+  const container = document.getElementById('bgCanvas');
+  if (!container) return;
 
-  for (let i = 0; i < count; i++) {
-    const p = document.createElement('div');
-    const size = 1 + Math.random() * 2;
-    const x = Math.random() * 100;
-    const y = Math.random() * 100;
-    const dur = 10 + Math.random() * 20;
-    const del = Math.random() * -20;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'bg-interactive-canvas';
+  container.appendChild(canvas);
 
-    p.style.cssText = `
-      position: absolute;
-      width: ${size}px;
-      height: ${size}px;
-      background: rgba(10, 102, 194, ${0.3 + Math.random() * 0.5});
-      border-radius: 50%;
-      left: ${x}%;
-      top: ${y}%;
-      animation: floatParticle ${dur}s ${del}s ease-in-out infinite alternate;
-      box-shadow: 0 0 ${size * 4}px rgba(10, 102, 194, 0.45);
-    `;
-    canvas.appendChild(p);
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  window.addEventListener('mousemove', (e) => {
+    pointer.tx = e.clientX / Math.max(1, width);
+    pointer.ty = e.clientY / Math.max(1, height);
+  });
+
+  const orbs = [
+    { rx: 0.2, ry: 0.22, r: 260, rgb: '214, 199, 178', alpha: 0.05, speed: 0.0006, depth: 32 },
+    { rx: 0.82, ry: 0.28, r: 280, rgb: '255, 255, 255', alpha: 0.035, speed: 0.0005, depth: -38 },
+    { rx: 0.55, ry: 0.78, r: 300, rgb: '161, 161, 170', alpha: 0.03, speed: 0.00055, depth: 26 }
+  ];
+
+  function frame(t) {
+    ctx.clearRect(0, 0, width, height);
+    pointer.x += (pointer.tx - pointer.x) * 0.06;
+    pointer.y += (pointer.ty - pointer.y) * 0.06;
+
+    const px = pointer.x - 0.5;
+    const py = pointer.y - 0.5;
+
+    for (const o of orbs) {
+      const cx = width * o.rx + Math.sin(t * o.speed) * 45 + px * o.depth;
+      const cy = height * o.ry + Math.cos(t * o.speed * 1.2) * 35 + py * o.depth;
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, o.r);
+      grad.addColorStop(0, `rgba(${o.rgb}, ${o.alpha})`);
+      grad.addColorStop(1, `rgba(${o.rgb}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, o.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(frame);
   }
 
-  // Add CSS for particle animation
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes floatParticle {
-      0%   { transform: translate(0, 0) scale(1); opacity: 0.3; }
-      33%  { transform: translate(${randPx()}, ${randPx()}) scale(1.2); opacity: 0.8; }
-      66%  { transform: translate(${randPx()}, ${randPx()}) scale(0.9); opacity: 0.5; }
-      100% { transform: translate(${randPx()}, ${randPx()}) scale(1.1); opacity: 0.4; }
-    }
-  `;
-  document.head.appendChild(style);
-}
-
-function randPx() {
-  return `${(Math.random() - 0.5) * 80}px`;
+  requestAnimationFrame(frame);
 }
 
 // ─── PDF Lightbox ─────────────────────────────────────────────────
@@ -757,10 +854,119 @@ function initCertFilters() {
   });
 }
 
+// ─── Cute Peeking Mascot Buddy (Mouse Eye & Head Tracker) ────────
+function initMascotBuddy() {
+  const buddy = document.getElementById('mascotBuddy');
+  const head = document.getElementById('mascotHead');
+  const pupilL = document.getElementById('mascotPupilL');
+  const pupilR = document.getElementById('mascotPupilR');
+  const bubble = document.getElementById('mascotBubble');
+  if (!buddy || !head || !pupilL || !pupilR) return;
+
+  const greetings = ['Hi! 👋', 'Meow! ✨', 'Nice to meet you!', 'Ask AI? ✦', 'Hehe 💙'];
+  let greetIdx = 0;
+
+  let targetX = 0, targetY = 0;
+  let curX = 0, curY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    const rect = buddy.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height * 0.48;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    const dist = Math.hypot(dx, dy) || 1;
+    const maxReach = Math.min(1, dist / 260);
+    targetX = (dx / dist) * maxReach;
+    targetY = (dy / dist) * maxReach;
+  });
+
+  function updateMascot() {
+    curX += (targetX - curX) * 0.14;
+    curY += (targetY - curY) * 0.14;
+
+    // Pupils look toward cursor (max 3.2px offset)
+    const px = (curX * 3.2).toFixed(2);
+    const py = (curY * 2.8).toFixed(2);
+    pupilL.setAttribute('transform', `translate(${px}, ${py})`);
+    pupilR.setAttribute('transform', `translate(${px}, ${py})`);
+
+    // Head tilts & leans subtly toward cursor
+    const hx = (curX * 3.5).toFixed(2);
+    const hy = (curY * 2.2).toFixed(2);
+    const rot = (curX * 6).toFixed(2);
+    head.style.transform = `translate(${hx}px, ${hy}px) rotate(${rot}deg)`;
+
+    requestAnimationFrame(updateMascot);
+  }
+  requestAnimationFrame(updateMascot);
+
+  function celebrate() {
+    buddy.classList.remove('happy');
+    void buddy.offsetWidth;
+    buddy.classList.add('happy', 'show-bubble');
+    if (bubble) {
+      greetIdx = (greetIdx + 1) % greetings.length;
+      bubble.textContent = greetings[greetIdx];
+    }
+
+    // Pop a floating heart/sparkle
+    const rect = buddy.getBoundingClientRect();
+    const heart = document.createElement('span');
+    heart.className = 'mascot-heart';
+    heart.textContent = Math.random() > 0.4 ? '💙' : '✨';
+    heart.style.left = `${rect.left + rect.width * (0.35 + Math.random() * 0.3)}px`;
+    heart.style.top = `${rect.top + 8}px`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1100);
+
+    setTimeout(() => {
+      buddy.classList.remove('happy', 'show-bubble');
+    }, 1300);
+  }
+
+  buddy.addEventListener('click', celebrate);
+  buddy.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      celebrate();
+    }
+  });
+
+  // React cutely with praise + blush when hovering Projects or Certifications
+  function showPraise(text) {
+    if (!bubble) return;
+    bubble.textContent = text;
+    buddy.classList.add('blushing', 'show-bubble');
+  }
+
+  function clearPraise() {
+    buddy.classList.remove('blushing', 'show-bubble');
+  }
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      const title = card.querySelector('h3')?.textContent?.trim();
+      if (title) showPraise(`He built ${title}! 🚀`);
+    });
+    card.addEventListener('mouseleave', clearPraise);
+  });
+
+  document.querySelectorAll('.cert-embed-card, .cert-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      const title = card.querySelector('h4')?.textContent?.trim();
+      if (title) showPraise(`He has a certificate in ${title}! 🏆`);
+    });
+    card.addEventListener('mouseleave', clearPraise);
+  });
+}
+
 // ─── Init ─────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   typeNext();
   setupReveal();
+  initAppleMotion();
+  initMascotBuddy();
   createParticles();
   positionBadges();
   initCertCards();

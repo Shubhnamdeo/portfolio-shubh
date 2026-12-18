@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <!-- Animated Background -->
@@ -901,9 +901,72 @@
         <p>© 2026 Shubh Namdeo. Built with ❤️ and a touch of AI.</p>
         <p class="footer-sub">Mumbai Metropolitan Area · Open to Work (Remote / Relocation)</p>
 
-        <p class="footer-views" style="color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-top: 0.5rem;">Views: <span id="visit-count">—</span></p>      </div>
+        <p class="footer-views" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Views: <span id="visit-count">—</span></p>      </div>
     </div>
   </footer>
+
+  <!-- ===== PEEKING MASCOT BUDDY (GitHub-style mouse tracker) ===== -->
+  <div class="mascot-buddy" id="mascotBuddy" title="Say hi!" role="button" tabindex="0" aria-label="Interactive peeking mascot">
+    <div class="mascot-bubble" id="mascotBubble">Hi! 👋</div>
+    <svg class="mascot-svg" viewBox="0 0 120 96" width="106" height="85" aria-hidden="true">
+      <defs>
+        <radialGradient id="faceGrad" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#ffe7de" />
+          <stop offset="70%" stop-color="#ffc9bc" />
+          <stop offset="100%" stop-color="#f7a89a" />
+        </radialGradient>
+        <radialGradient id="eyeGrad" cx="45%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#4f46e5" />
+          <stop offset="65%" stop-color="#1e1b4b" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </radialGradient>
+      </defs>
+      <g class="mascot-head" id="mascotHead">
+        <!-- Ears -->
+        <path class="mascot-ear-l" d="M24 44 L18 12 Q18 6 25 10 L48 26 Z" fill="#1d1d1f" />
+        <path d="M25 36 L22 17 L40 28 Z" fill="#f9a8d4" opacity="0.65" />
+        <path class="mascot-ear-r" d="M96 44 L102 12 Q102 6 95 10 L72 26 Z" fill="#1d1d1f" />
+        <path d="M95 36 L98 17 L80 28 Z" fill="#f9a8d4" opacity="0.65" />
+
+        <!-- Fluffy Head Silhouette -->
+        <path d="M20 62 C18 32, 36 18, 60 18 C84 18, 102 32, 100 62 C99 82, 84 90, 60 90 C36 90, 21 82, 20 62 Z" fill="#1d1d1f" />
+        <!-- Inner Face -->
+        <ellipse cx="60" cy="56" rx="31" ry="26" fill="url(#faceGrad)" />
+
+        <!-- Rosy Cheeks -->
+        <ellipse class="mascot-cheek" cx="37" cy="63" rx="6.5" ry="4" fill="#fb7185" opacity="0.45" />
+        <ellipse class="mascot-cheek" cx="83" cy="63" rx="6.5" ry="4" fill="#fb7185" opacity="0.45" />
+
+        <!-- Eyes -->
+        <g class="mascot-eye" id="mascotEyeL">
+          <ellipse cx="44" cy="52" rx="7.5" ry="8.5" fill="#ffffff" />
+          <g class="mascot-pupil" id="mascotPupilL">
+            <circle cx="44" cy="52" r="5.3" fill="url(#eyeGrad)" />
+            <circle cx="42.2" cy="49.5" r="2.1" fill="#ffffff" />
+            <circle cx="46.3" cy="54.2" r="1" fill="#ffffff" opacity="0.85" />
+          </g>
+        </g>
+        <g class="mascot-eye" id="mascotEyeR">
+          <ellipse cx="76" cy="52" rx="7.5" ry="8.5" fill="#ffffff" />
+          <g class="mascot-pupil" id="mascotPupilR">
+            <circle cx="76" cy="52" r="5.3" fill="url(#eyeGrad)" />
+            <circle cx="74.2" cy="49.5" r="2.1" fill="#ffffff" />
+            <circle cx="78.3" cy="54.2" r="1" fill="#ffffff" opacity="0.85" />
+          </g>
+        </g>
+
+        <!-- Cute Nose & Smile -->
+        <ellipse cx="60" cy="60" rx="2.6" ry="1.8" fill="#1d1d1f" />
+        <path class="mascot-mouth" d="M55 64 Q57.5 67.5 60 64.5 Q62.5 67.5 65 64" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Little Paws Gripping the Bottom Edge -->
+      <ellipse cx="32" cy="90" rx="10" ry="6" fill="#1d1d1f" />
+      <ellipse cx="88" cy="90" rx="10" ry="6" fill="#1d1d1f" />
+      <ellipse cx="32" cy="91" rx="5.5" ry="3" fill="#ffb5a7" opacity="0.65" />
+      <ellipse cx="88" cy="91" rx="5.5" ry="3" fill="#ffb5a7" opacity="0.65" />
+    </svg>
+  </div>
 
   <!-- ===== AI CHAT WIDGET ===== -->
   <div class="chat-fab" id="chatFab" title="Ask AI about Shubh">
@@ -972,6 +1035,6 @@
       });
   })();
   </script>
-  <script src="script.js"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
