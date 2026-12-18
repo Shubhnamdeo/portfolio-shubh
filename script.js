@@ -713,10 +713,15 @@ function createParticles() {
     pointer.ty = e.clientY / Math.max(1, height);
   });
 
-  const orbs = [
+  const lightOrbs = [
     { rx: 0.2, ry: 0.22, r: 260, rgb: '214, 199, 178', alpha: 0.18, speed: 0.0006, depth: 32 },
     { rx: 0.82, ry: 0.28, r: 280, rgb: '154, 107, 76', alpha: 0.08, speed: 0.0005, depth: -38 },
     { rx: 0.55, ry: 0.78, r: 300, rgb: '161, 161, 170', alpha: 0.08, speed: 0.00055, depth: 26 }
+  ];
+  const darkOrbs = [
+    { rx: 0.2, ry: 0.22, r: 260, rgb: '214, 199, 178', alpha: 0.05, speed: 0.0006, depth: 32 },
+    { rx: 0.82, ry: 0.28, r: 280, rgb: '255, 255, 255', alpha: 0.035, speed: 0.0005, depth: -38 },
+    { rx: 0.55, ry: 0.78, r: 300, rgb: '161, 161, 170', alpha: 0.03, speed: 0.00055, depth: 26 }
   ];
 
   function frame(t) {
@@ -726,6 +731,7 @@ function createParticles() {
 
     const px = pointer.x - 0.5;
     const py = pointer.y - 0.5;
+    const orbs = document.documentElement.getAttribute('data-theme') === 'dark' ? darkOrbs : lightOrbs;
 
     for (const o of orbs) {
       const cx = width * o.rx + Math.sin(t * o.speed) * 45 + px * o.depth;
@@ -961,8 +967,41 @@ function initMascotBuddy() {
   });
 }
 
+// ─── Theme Toggle (Light Warm Paper <-> Dark Editorial Carbon) ───
+function initThemeToggle() {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  const moon = btn.querySelector('.icon-moon');
+  const sun = btn.querySelector('.icon-sun');
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if (moon) moon.style.display = 'none';
+      if (sun) sun.style.display = 'block';
+      btn.title = 'Switch to Light Mode';
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (moon) moon.style.display = 'block';
+      if (sun) sun.style.display = 'none';
+      btn.title = 'Switch to Dark Mode';
+    }
+  }
+
+  const saved = localStorage.getItem('portfolio-theme') || 'light';
+  applyTheme(saved);
+
+  btn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    localStorage.setItem('portfolio-theme', next);
+    applyTheme(next);
+  });
+}
+
 // ─── Init ─────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   typeNext();
   setupReveal();
   initAppleMotion();
